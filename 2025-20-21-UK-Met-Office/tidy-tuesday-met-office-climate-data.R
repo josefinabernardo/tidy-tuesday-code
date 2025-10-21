@@ -104,6 +104,7 @@ levels(met_by_year_min_max$name) <- c("Highest", "Lowest")
 # spread(key = month, value = mean_tmax)
 colors <- c("#fc8961", "#51127c")
 p3 <- ggplot(met_by_year_min_max, aes(x = year, y = temp, group = name, color = name)) +
+  geom_line(alpha = 0.3) +
   geom_smooth(se = FALSE) +
   theme_economist() +
   labs(group = "Mean\nTemperature\n", color = "Mean\nTemperature\n") +
