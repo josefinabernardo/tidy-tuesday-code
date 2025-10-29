@@ -11,7 +11,6 @@ library(viridis)
 library(ggthemes)
 library(gridExtra)
 library(RColorBrewer)
-library(gridExtra)
 library(grid)
 
 # Data exploration
@@ -101,7 +100,6 @@ met_by_year_min_max <- max_by_year_wide |>
 
 levels(met_by_year_min_max$name) <- c("Highest", "Lowest")
  
-# spread(key = month, value = mean_tmax)
 colors <- c("#fc8961", "#51127c")
 p3 <- ggplot(met_by_year_min_max, aes(x = year, y = temp, group = name, color = name)) +
   geom_line(alpha = 0.3) +
@@ -141,7 +139,8 @@ cap <- textGrob("Plots: Josefina Bernardo | BlueSky: @josefina-bernardo.bsky.soc
 
 grid <- grid.arrange(arrangeGrob(tg, sg, nrow = 2),
              arrangeGrob(p1, p2, ncol = 2, nrow = 1),
-             arrangeGrob(p3, ncol=1, nrow=1), arrangeGrob(p4, ncol=1, nrow=1),
+             arrangeGrob(p3, ncol=1, nrow=1),
+             arrangeGrob(p4, ncol=1, nrow=1),
              arrangeGrob(cap),
              heights=c(3, 4, 2, 4, 1))
 
